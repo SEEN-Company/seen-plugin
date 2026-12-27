@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "seen": {
+      "type": "streamable-http",
+      "url": "https://mcp.seen.ninja/api/mcp/v1/seen",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://mcp.seen.ninja/oauth/authorize",
+            "tokenUrl": "https://mcp.seen.ninja/oauth/token",
+            "registrationUrl": "https://mcp.seen.ninja/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  }
+}

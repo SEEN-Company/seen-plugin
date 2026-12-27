@@ -1,0 +1,29 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "seen",
+  "displayName": "SEEN",
+  "version": "1.0.0",
+  "description": "Run customer conversations, contacts, campaigns, forms and automated flows in your SEEN workspace, just by asking your AI assistant.",
+  "logo": "assets/logo-padded.png",
+  "suggestedPrompts": [
+    "Show me the customers waiting for a reply, longest wait first.",
+    "How did our last campaign perform?",
+    "Create a booking form that asks for name, city and preferred date."
+  ],
+  "author": {
+    "name": "SEEN COMMUNICATION TECHNOLOGY LTD",
+    "url": "https://seen.ninja"
+  },
+  "homepage": "https://seen.ninja/en/docs/mcp-ai-integration",
+  "license": "MIT",
+  "keywords": [
+    "customer engagement",
+    "customer support",
+    "conversations",
+    "campaigns",
+    "crm",
+    "forms",
+    "automation",
+    "arabic"
+  ]
+}

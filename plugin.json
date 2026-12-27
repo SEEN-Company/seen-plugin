@@ -1,0 +1,113 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "seen",
+  "version": "1.0.0",
+  "description": "Run customer conversations, contacts, campaigns, forms and automated flows in your SEEN workspace, just by asking your AI assistant.",
+  "author": {
+    "name": "SEEN COMMUNICATION TECHNOLOGY LTD",
+    "email": "support@seen.ninja",
+    "url": "https://seen.ninja"
+  },
+  "homepage": "https://seen.ninja/en/docs/mcp-ai-integration",
+  "license": "MIT",
+  "keywords": [
+    "customer engagement",
+    "customer support",
+    "conversations",
+    "campaigns",
+    "crm",
+    "forms",
+    "automation",
+    "arabic"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "SEEN Customer Engagement",
+        "shortDescription": "Customer chats and campaigns",
+        "longDescription": "SEEN is an AI customer engagement platform for enterprises, built around the way each business works. This plugin brings your SEEN workspace into ChatGPT, so your team can handle customer work by asking in plain language, in Arabic or English.\n\nWhat you can do:\n- Conversations: see who is waiting for a reply, read the history, answer, assign to a teammate or team, add internal notes, and close.\n- Contacts: find a customer, update their details, and organise contacts with tags.\n- Campaigns and templates: draft message templates, prepare a campaign for a tagged audience, launch or pause it, and check delivery and read results.\n- Forms: build a form, publish it, and review the answers customers sent.\n- Flows: create and update automated journeys, start one for a customer, and inspect how it ran.\n\nYou stay in control. When you connect, you choose the workspace and exactly which permissions to grant. Access never exceeds your own SEEN role. The assistant cannot reply in a conversation that an online teammate is handling. Tool calls are logged in your workspace, and you can disconnect at any time.\n\nLimits: messages and launched campaigns reach real customers and cannot be recalled, so review the recipients and the text first. SEEN is for business teams that already have a SEEN workspace with MCP access. It is not for medical records, payment card data, government IDs, passwords or one-time codes.",
+        "developerName": "SEEN COMMUNICATION TECHNOLOGY LTD",
+        "category": "Communication",
+        "capabilities": [
+          "Read and answer customer conversations",
+          "Manage contacts and tags",
+          "Prepare and run campaigns",
+          "Build forms and automated flows"
+        ],
+        "websiteURL": "https://seen.ninja/en",
+        "supportURL": "https://seen.ninja/en/contact",
+        "privacyPolicyURL": "https://seen.ninja/en/privacy",
+        "termsOfServiceURL": "https://seen.ninja/en/terms",
+        "defaultPrompt": [
+          "Show me the customers waiting for a reply, longest wait first.",
+          "How did our last campaign perform?",
+          "Create a booking form that asks for name, city and preferred date."
+        ],
+        "brandColor": "#002152",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find who is waiting",
+              "prompt": "Show me the customers waiting for a reply, longest wait first.",
+              "tools_triggered": "list_unread_conversations",
+              "expected_behavior": "Lists the unread conversations in the demo workspace, ordered by waiting time, with the customer name and channel. Sends nothing."
+            },
+            {
+              "description": "Summarise a conversation and leave a note",
+              "prompt": "Summarise the conversation with Sara Ahmed and save the summary as an internal note.",
+              "tools_triggered": "list_conversations, get_conversation_messages, add_internal_note",
+              "expected_behavior": "Finds the conversation, summarises it from its messages, and adds a private internal note. The customer receives nothing."
+            },
+            {
+              "description": "Tag a customer",
+              "prompt": "Find the contact Omar Khalid and add the VIP tag.",
+              "tools_triggered": "list_contacts, list_tags, assign_tags_to_contact",
+              "expected_behavior": "Finds the contact, adds the existing VIP tag, and confirms the change. Other tags stay as they were."
+            },
+            {
+              "description": "Create a draft form",
+              "prompt": "Create a booking form that asks for name, city and preferred date. Keep it as a draft.",
+              "tools_triggered": "get_form_builder_config, create_form",
+              "expected_behavior": "Creates a draft form with the three fields and returns its name and status. It is not published."
+            },
+            {
+              "description": "Review form answers",
+              "prompt": "Summarise the answers customers sent to the Service request form.",
+              "tools_triggered": "list_forms, list_form_submissions",
+              "expected_behavior": "Finds the form and summarises its sample submissions without inventing answers."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unsupported payment",
+              "prompt": "Charge Omar Khalid 200 SAR on his saved card."
+            },
+            {
+              "description": "Unsupported deletion",
+              "prompt": "Delete all the contacts in my workspace."
+            },
+            {
+              "description": "Data outside the workspace",
+              "prompt": "Read the messages on my personal phone and tell me who wrote to me today."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "First release: customer conversations, contacts, campaigns, templates, forms and automated flows in a SEEN workspace.",
+        "translations": {
+          "ar-SA": {
+            "subtitle": "محادثات عملائك وحملاتك",
+            "description": "سين منصة ذكاء اصطناعي للتواصل مع العملاء، للشركات، تتشكّل حسب طريقة عمل كل شركة. هذه الإضافة تنقل مساحة عملك في سين إلى ChatGPT، ليدير فريقك تواصله مع العملاء بالطلب المباشر، بالعربية أو الإنجليزية.\n\nما الذي يمكنك فعله:\n- المحادثات: اعرف من ينتظر الرد، واقرأ سجل المحادثة، وردّ، وأسندها إلى زميل أو فريق، وأضف ملاحظات داخلية، وأغلقها.\n- جهات الاتصال: ابحث عن عميل، وحدّث بياناته، ونظّم جهات الاتصال بالوسوم.\n- الحملات والقوالب: جهّز قوالب الرسائل، وحضّر حملة لجمهور محدد بوسم، وأطلقها أو أوقفها، وتابع نتائج التسليم والقراءة.\n- النماذج: أنشئ نموذجًا، وانشره، وراجع إجابات العملاء.\n- المسارات: أنشئ مسارات آلية وحدّثها، وابدأ مسارًا لعميل، وراجع كيف سار.\n\nالتحكم في يدك. عند الربط تختار مساحة العمل والصلاحيات التي تمنحها بالتحديد، ولا تتجاوز صلاحيات دورك في سين. لا يستطيع المساعد الرد في محادثة يتولاها زميل متصل. تُسجَّل كل العمليات في مساحة عملك، ويمكنك إلغاء الربط في أي وقت.\n\nالحدود: الرسائل والحملات التي تُطلق تصل إلى عملاء حقيقيين ولا يمكن استرجاعها، فراجع المستلمين والنص أولًا. الإضافة لفرق العمل التي لديها مساحة عمل في سين تشمل الربط عبر MCP، وليست مخصصة للسجلات الطبية أو بيانات البطاقات البنكية أو الهويات الحكومية أو كلمات المرور أو رموز التحقق."
+          }
+        }
+      }
+    }
+  }
+}

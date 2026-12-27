@@ -1,0 +1,27 @@
+{
+  "name": "seen",
+  "version": "1.0.0",
+  "description": "Run customer conversations, contacts, campaigns, forms and automated flows in your SEEN workspace, just by asking your AI assistant.",
+  "homepage": "https://seen.ninja/en/docs/mcp-ai-integration",
+  "license": "MIT",
+  "keywords": [
+    "customer engagement",
+    "customer support",
+    "conversations",
+    "campaigns",
+    "crm",
+    "forms",
+    "automation",
+    "arabic"
+  ],
+  "author": {
+    "name": "SEEN COMMUNICATION TECHNOLOGY LTD",
+    "email": "support@seen.ninja"
+  },
+  "logo": "assets/logo.png",
+  "mcpServers": {
+    "seen": {
+      "url": "https://mcp.seen.ninja/api/mcp/v1/seen"
+    }
+  }
+}
