@@ -1,0 +1,45 @@
+name: Sync main to SEEN-Company
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: sync-to-seen-company-main
+  cancel-in-progress: false
+
+jobs:
+  sync-main:
+    if: github.repository_owner == 'neop-planet'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout full main history
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          lfs: false
+
+      - name: Push main to SEEN-Company
+        env:
+          DEPLOY_KEY: ${{ secrets.SEEN_COMPANY_DEPLOY_KEY }}
+          REPO_NAME: ${{ github.event.repository.name }}
+        run: |
+          set -euo pipefail
+          if [ -z "${DEPLOY_KEY:-}" ]; then
+            echo "::error::SEEN_COMPANY_DEPLOY_KEY secret is missing on ${{ github.repository }}"
+            exit 1
+          fi
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/seen_deploy_key
+          chmod 600 ~/.ssh/seen_deploy_key
+          ssh-keyscan -H github.com >> ~/.ssh/known_hosts 2>/dev/null
+
+          git config lfs.allowincompletepush true
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/seen_deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
+          git push --no-verify "git@github.com:SEEN-Company/${REPO_NAME}.git" HEAD:refs/heads/main --force
+          rm -f ~/.ssh/seen_deploy_key

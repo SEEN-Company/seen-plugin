@@ -1,0 +1,24 @@
+name: Guard Main PR Source Branch
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  block-develop-to-main:
+    name: block-develop-to-main
+    if: github.repository_owner == 'neop-planet'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Ensure PR is not from develop, staging, or *-dev
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          set -euo pipefail
+          if [ "$HEAD_REF" = "develop" ] || [ "$HEAD_REF" = "staging" ] || [[ "$HEAD_REF" == *-dev ]]; then
+            echo "::error::Merging '$HEAD_REF' directly into 'main' is forbidden by DEPLOYMENT_WORKFLOW.md! Open the PR from your clean feat/*, fix/*, or hotfix/* branch instead."
+            exit 1
+          fi
+          echo "Source branch '$HEAD_REF' is allowed to target main."
